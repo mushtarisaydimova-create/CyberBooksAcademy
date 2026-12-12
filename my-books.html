@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mening kitoblarim / Мои книги — CyberBooks Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- FAR LEFT: BRAND -->
+      <a href="index.html" class="brand-group" aria-label="CyberBooks Academy">
+        <div class="brand-logo">&#x1F6E1;&#xFE0F;</div>
+        <div class="brand-titles">
+          <span class="brand-title" data-i18n="appTitle">CyberBooks Academy</span>
+          <span class="brand-subtitle" data-i18n="appSubtitle">Kiberxavfsizlik kursi, audio ma'ruzalar va statistik baholash</span>
+        </div>
+      </a>
+
+      <!-- CENTER: MAIN NAVIGATION (tests launch from chapters / friend challenges) -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link"><span>&#x1F9ED;</span> <span data-i18n="navCatalog">Katalog va Kurs</span></a>
+        <a href="my-books.html" class="nav-link active"><span>&#x1F4DA;</span> <span data-i18n="navMyBooks">Mening kitoblarim</span></a>
+        <a href="upload.html" class="nav-link auth-only-el"><span>&#x1F4E4;</span> <span data-i18n="navUpload">Kitob yuklash (+)</span></a>
+        <a href="review.html" class="nav-link"><span>&#x1F4A1;</span> <span data-i18n="navReview">Tahlil</span></a>
+      </nav>
+
+      <!-- FAR RIGHT: SETTINGS + AUTH (opposite the logo) -->
+      <div class="header-controls">
+        <button type="button" class="icon-ctrl-btn" id="openSettingsBtn">&#x2699;&#xFE0F; <span data-i18n="settingsBtn">Sozlamalar</span></button>
+        <div id="headerAuthSlot" class="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DEDICATED SEPARATE "MY BOOKS" WINDOW / IN-PROGRESS & COMPLETED SHELVES -->
+  <main class="single-page-container">
+    <section class="reader-card anim-fade-up">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h1 style="font-size:1.55rem;font-weight:900;margin-bottom:0.3rem;" data-i18n="myBooksTitle">Mening kitoblarim</h1>
+          <p style="font-size:0.88rem;color:var(--text-muted);" data-i18n="myBooksSubtitle">
+            Siz o'qiyotgan va yuklagan barcha kiberxavfsizlik kitoblarini bir joyda boshqaring va ular orasida erkin almashing.
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span class="grade-badge grade-4" id="myBooksGlobalStat">0% (0.0/10)</span>
+          <a href="upload.html" class="btn btn-primary auth-only-el">📤 <span data-i18n="navUpload">Kitob yuklash (+)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: IN-PROGRESS BOOKS -->
+    <section class="reader-card anim-fade-up" id="myBooksInProgressSection">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.22rem;font-weight:900;" data-i18n="inProgressBooksTitle">📖 O'qilayotgan kitoblar</h2>
+        </div>
+        <span class="grade-badge grade-4" id="myBooksInProgressCount">0</span>
+      </div>
+      <div class="books-grid" id="myBooksInProgressGrid"></div>
+    </section>
+
+    <!-- SECTION 2: COMPLETED BOOKS (WITH EXCLUSIVE FRIEND PVP CHALLENGE BUTTON) -->
+    <section class="reader-card anim-fade-up" id="myBooksCompletedSection">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.22rem;font-weight:900;" data-i18n="completedBooksTitle">🏆 Yakunlangan kitoblar</h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.2rem;" data-i18n="completedBooksSubtitle">
+            To'liq yakunlangan kitoblar — do'stingizga havola yuborib, kim kuchliroq bilishini sinab ko'ring!
+          </p>
+        </div>
+        <span class="grade-badge grade-5" id="myBooksCompletedCount">0</span>
+      </div>
+      <div class="books-grid" id="myBooksCompletedGrid"></div>
+    </section>
+
+    <!-- SECTION 3: OTHER CATALOG BOOKS -->
+    <section class="reader-card anim-fade-up">
+      <h2 style="font-size:1.18rem;font-weight:800;margin-bottom:0.9rem;" data-i18n="otherCatalogBooksTitle">
+        ✨ Katalogdagi boshqa kiberxavfsizlik kitoblari
+      </h2>
+      <div class="books-grid" id="availableCatalogGrid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>My Books Window • Multi-Book Persistent Shelf</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

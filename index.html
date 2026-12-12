@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberBooks Academy — Katalog va Kurs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CLEAN DARK PURPLE HEADER (NO ADMIN LINK; PREFS CONSOLIDATED IN SETTINGS) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- FAR LEFT: BRAND -->
+      <a href="index.html" class="brand-group" aria-label="CyberBooks Academy">
+        <div class="brand-logo">&#x1F6E1;&#xFE0F;</div>
+        <div class="brand-titles">
+          <span class="brand-title" data-i18n="appTitle">CyberBooks Academy</span>
+          <span class="brand-subtitle" data-i18n="appSubtitle">Kiberxavfsizlik kursi, audio ma'ruzalar va statistik baholash</span>
+        </div>
+      </a>
+
+      <!-- CENTER: MAIN NAVIGATION (tests launch from chapters / friend challenges) -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active"><span>&#x1F9ED;</span> <span data-i18n="navCatalog">Katalog va Kurs</span></a>
+        <a href="my-books.html" class="nav-link"><span>&#x1F4DA;</span> <span data-i18n="navMyBooks">Mening kitoblarim</span></a>
+        <a href="upload.html" class="nav-link auth-only-el"><span>&#x1F4E4;</span> <span data-i18n="navUpload">Kitob yuklash (+)</span></a>
+        <a href="review.html" class="nav-link"><span>&#x1F4A1;</span> <span data-i18n="navReview">Tahlil</span></a>
+      </nav>
+
+      <!-- FAR RIGHT: SETTINGS + AUTH (opposite the logo) -->
+      <div class="header-controls">
+        <button type="button" class="icon-ctrl-btn" id="openSettingsBtn">&#x2699;&#xFE0F; <span data-i18n="settingsBtn">Sozlamalar</span></button>
+        <div id="headerAuthSlot" class="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CYBERSECURITY COURSE CATALOG -->
+  <section class="library-banner">
+    <div class="library-card-shell anim-fade-up">
+      <div class="library-header-row">
+        <div>
+          <h2 style="font-size:1.22rem;font-weight:900;" data-i18n="catalogTitle">Kiberxavfsizlik katalogi</h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);" data-i18n="catalogSubtitle">
+            Barcha rasmiy va hamjamiyat kitoblarini ko'ring hamda ularni 'Mening kitoblarim' oynasiga qo'shing.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="my-books.html" class="btn btn-secondary" style="font-size:0.84rem;padding:0.52rem 0.95rem;">
+            📚 <span data-i18n="navMyBooks">Mening kitoblarim</span>
+          </a>
+          <a href="upload.html" class="btn btn-primary auth-only-el" style="font-size:0.84rem;padding:0.52rem 0.95rem;">
+            📤 <span data-i18n="navUpload">Kitob yuklash (+)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="books-grid" id="booksLibraryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ACTIVE COURSE READER WORKSPACE -->
+  <main class="workspace-container">
+    <aside class="curriculum-sidebar">
+      <!-- LEFT SIDEBAR: IN-PROGRESS BOOKS ONLY (WITH MAIN BOOK PINNED AS MANDATORY) -->
+      <div class="sidebar-inprogress-block">
+        <div class="sidebar-section-label">
+          <span data-i18n="inProgressBooksTitle">📖 O'qilayotgan kitoblar</span>
+          <span id="sidebarInProgressCount" style="font-family:var(--font-mono);opacity:0.85;">1</span>
+        </div>
+        <div class="inprogress-books-list" id="sidebarInProgressBooks"></div>
+      </div>
+
+      <div class="sidebar-header">
+        <h2 data-i18n="chaptersTitle">Kurs boblari / Mavzular</h2>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="sidebarProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="sidebar-stats-row">
+          <span id="sidebarCompletedCount">Yakunlangan: 0 / 15</span>
+          <span id="sidebarTotalMistakes">Jami xatolar: 0</span>
+        </div>
+      </div>
+
+      <div class="topic-list" id="topicListContainer"></div>
+
+      <div class="sidebar-footer">
+        <a href="#finalReportSection" class="btn btn-secondary" style="width:100%;font-size:0.82rem;padding:0.5rem;">
+          📊 <span data-i18n="finalReportTitle">O'rtacha statistik bilim hisoboti</span>
+        </a>
+      </div>
+    </aside>
+
+    <section class="reader-main">
+      <!-- Active Chapter Reader -->
+      <article class="reader-card">
+        <div class="reader-header">
+          <div class="reader-badges-row">
+            <span class="topic-Big-Tag" id="readerSectionTag">1§</span>
+            <div id="readerTopicGradeSpot" style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;"></div>
+          </div>
+          <h1 class="reader-title" id="readerTopicTitle">...</h1>
+        </div>
+
+        <!-- Audio Lecture & TTS Player -->
+        <div class="tts-player-box">
+          <div class="tts-top-row">
+            <div class="tts-info">
+              <div class="tts-eq-box" id="ttsEqBox" aria-hidden="true">
+                <span class="tts-eq-bar"></span><span class="tts-eq-bar"></span><span class="tts-eq-bar"></span><span class="tts-eq-bar"></span><span class="tts-eq-bar"></span>
+              </div>
+              <div class="tts-label-group">
+                <span class="tts-title" data-i18n="audioPlayerTitle">Audio ma'ruza va Ovozli o'qish (TTS)</span>
+                <span class="tts-status" id="ttsStatusText" data-i18n="audioReady">Tinglashga tayyor</span>
+              </div>
+            </div>
+
+            <div class="tts-controls">
+              <button type="button" class="tts-btn primary" id="ttsPlayBtn">▶ <span data-i18n="ttsPlay">Tinglash</span></button>
+              <button type="button" class="tts-btn" id="ttsPauseBtn" disabled>⏸ <span data-i18n="ttsPause">Pauza</span></button>
+              <button type="button" class="tts-btn" id="ttsStopBtn" disabled>⏹ <span data-i18n="ttsStop">To'xtatish</span></button>
+              <select class="tts-speed-select" id="ttsSpeedSelect" aria-label="Speed">
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.2">1.2x</option>
+                <option value="1.4">1.4x</option>
+              </select>
+            </div>
+          </div>
+          <div class="tts-progress-track">
+            <div class="tts-progress-bar" id="ttsProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="topic-summary-content" id="readerSummaryBody"></div>
+
+        <div class="reader-action-bar">
+          <div style="font-size:0.84rem;color:var(--text-secondary);max-width:520px;">
+            <strong data-i18n="passRuleNotice">O'tish chegarasi: 70% dan kam (&lt; 70%) O'TMAYDI. Aynan 70% O'TADI! 70% dan yuqori O'TADI!</strong>
+          </div>
+          <div class="action-btn-group" id="readerActionButtons"></div>
+        </div>
+      </article>
+
+      <!-- Grading Reference -->
+      <section class="scale-reference-card">
+        <h2 style="font-size:1.12rem;font-weight:800;" data-i18n="scaleRefTitle">Baholash shkalasi (70% va undan yuqori — O'TADI!)</h2>
+        <div class="scale-grid">
+          <div class="scale-tier" style="background:var(--grade-2-bg);border-color:var(--grade-2-border);color:var(--grade-2-text);">
+            <span class="tier-points">0% – 49% (0.0 – 4.9 / 10)</span>
+            <span class="tier-desc">O'tmadi / Не сдано</span>
+          </div>
+          <div class="scale-tier" style="background:var(--grade-3-bg);border-color:var(--grade-3-border);color:var(--grade-3-text);">
+            <span class="tier-points">50% – 69% (5.0 – 6.9 / 10)</span>
+            <span class="tier-desc">&lt; 70% — O'tmadi / Не сдано</span>
+          </div>
+          <div class="scale-tier" style="background:var(--grade-pass70-bg);border-color:var(--grade-pass70-border);color:var(--grade-pass70-text);">
+            <span class="tier-points">70% EXACT = 7.0 / 10</span>
+            <span class="tier-desc">✓ O'TADI / ПРОХОДИТ!</span>
+          </div>
+          <div class="scale-tier" style="background:var(--grade-4-bg);border-color:var(--grade-4-border);color:var(--grade-4-text);">
+            <span class="tier-points">71% – 85% (7.1 – 8.5 / 10)</span>
+            <span class="tier-desc">✓ Yaxshi "4" / Хорошо</span>
+          </div>
+          <div class="scale-tier" style="background:var(--grade-5-bg);border-color:var(--grade-5-border);color:var(--grade-5-text);">
+            <span class="tier-points">86% – 100% (8.6 – 10.0 / 10)</span>
+            <span class="tier-desc">✓ A'lo "5" / Отлично</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERSISTENT AVERAGE STATISTICAL KNOWLEDGE REPORT -->
+      <section class="final-report-card" id="finalReportSection">
+        <h2 style="font-size:1.25rem;font-weight:900;" data-i18n="finalReportTitle">
+          O'rtacha statistik bilim hisoboti (Doimiy saqlanadi)
+        </h2>
+        <div class="report-summary-kpi">
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="finalAvgKpi">O'rtacha statistik bilim (%)</span>
+            <span class="kpi-value" id="reportFinalPct" style="color:var(--accent-bright);">0%</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="finalPtsKpi">10 ballik statistik o'rtacha</span>
+            <div id="reportFinalPts" style="margin-top:0.35rem;"></div>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="finalAttemptsKpi">Jami urinishlar soni</span>
+            <span class="kpi-value" id="reportTotalAttempts" style="color:var(--accent-secondary);">0</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="finalPassedKpi">O'tilgan boblar (&gt;= 70%)</span>
+            <span class="kpi-value" id="reportPassedCount" style="color:var(--success);">0 / 15</span>
+          </div>
+        </div>
+
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th data-i18n="colTopic">Bob / Mavzu</th>
+                <th data-i18n="colScore10">10 ballik</th>
+                <th data-i18n="colPercent">Foiz (%)</th>
+                <th data-i18n="colAttempts">Urinishlar</th>
+                <th data-i18n="colMistakes">Xatolar</th>
+                <th data-i18n="colStatus">Holati</th>
+                <th data-i18n="colAction">Amal</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>CyberBooks Academy • Dark Purple Edition • Persistent Average Statistical Knowledge</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

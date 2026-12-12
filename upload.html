@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitob yuklash / Загрузить книгу — CyberBooks Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- FAR LEFT: BRAND -->
+      <a href="index.html" class="brand-group" aria-label="CyberBooks Academy">
+        <div class="brand-logo">&#x1F6E1;&#xFE0F;</div>
+        <div class="brand-titles">
+          <span class="brand-title" data-i18n="appTitle">CyberBooks Academy</span>
+          <span class="brand-subtitle" data-i18n="appSubtitle">Kiberxavfsizlik kursi, audio ma'ruzalar va statistik baholash</span>
+        </div>
+      </a>
+
+      <!-- CENTER: MAIN NAVIGATION (tests launch from chapters / friend challenges) -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link"><span>&#x1F9ED;</span> <span data-i18n="navCatalog">Katalog va Kurs</span></a>
+        <a href="my-books.html" class="nav-link"><span>&#x1F4DA;</span> <span data-i18n="navMyBooks">Mening kitoblarim</span></a>
+        <a href="upload.html" class="nav-link auth-only-el active"><span>&#x1F4E4;</span> <span data-i18n="navUpload">Kitob yuklash (+)</span></a>
+        <a href="review.html" class="nav-link"><span>&#x1F4A1;</span> <span data-i18n="navReview">Tahlil</span></a>
+      </nav>
+
+      <!-- FAR RIGHT: SETTINGS + AUTH (opposite the logo) -->
+      <div class="header-controls">
+        <button type="button" class="icon-ctrl-btn" id="openSettingsBtn">&#x2699;&#xFE0F; <span data-i18n="settingsBtn">Sozlamalar</span></button>
+        <div id="headerAuthSlot" class="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="single-page-container">
+
+    <!-- AUTH GATE: LOCKED FOR GUESTS UNTIL REGISTERED & LOGGED IN -->
+    <section id="uploadAuthGate" class="reader-card anim-scale-in" style="max-width:560px;margin:2.5rem auto;text-align:center;">
+      <h1 style="font-size:1.4rem;font-weight:900;margin-bottom:0.65rem;" data-i18n="uploadLockedTitle">
+        🔒 Kitob yuklash faqat ro'yxatdan o'tgan foydalanuvchilar uchun
+      </h1>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.4rem;" data-i18n="uploadLockedDesc">
+        O'z kiberxavfsizlik kitobingiz, audio ma'ruzalaringiz va testlaringizni yuklash uchun avval hisob yarating yoki tizimga kiring.
+      </p>
+      <div class="action-btn-group" style="justify-content:center;">
+        <button type="button" class="btn btn-primary" id="gateOpenRegisterBtn">✨ Ro'yxatdan o'tish / Регистрация</button>
+        <button type="button" class="btn btn-secondary" id="gateOpenLoginBtn">🔐 Kirish / Вход</button>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED CYBERSECURITY UPLOAD FORM -->
+    <section id="uploadFormSection" class="reader-card anim-fade-up" style="display:none;">
+      <div style="margin-bottom:1.25rem;">
+        <span class="grade-badge grade-4" style="margin-bottom:0.6rem;" data-i18n="cyberOnlyBadge">
+          🛡️ FAQAT KIBERXAVFSIZLIK KITOBLARI QABUL QILINADI
+        </span>
+        <h1 style="font-size:1.5rem;font-weight:900;margin-bottom:0.35rem;" data-i18n="uploadPageTitle">
+          Yangi kiberxavfsizlik kitobi, audio va testlarni yuklash
+        </h1>
+        <p style="font-size:0.88rem;color:var(--text-muted);" data-i18n="uploadPageSubtitle">
+          Yuklangan kitob o'z asl tilida saqlanadi va barcha o'quvchilar uchun Katalogda hamda 'Mening kitoblarim' bo'limida ko'rinadi.
+        </p>
+      </div>
+
+      <form id="communityUploadForm">
+        <div class="bilingual-grid-2col">
+          <div class="form-group">
+            <label class="form-label" for="upBookTitle">Kitob nomi / Название книги (Кибербезопасность) *</label>
+            <input type="text" id="upBookTitle" class="form-control" placeholder="Например: Сетевая безопасность и защита от фишинга" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="upBookAuthor">Muallif / Автор *</label>
+            <input type="text" id="upBookAuthor" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="bilingual-grid-2col">
+          <div class="form-group">
+            <label class="form-label" for="upBookLang">Kitob tili / Язык книги (Сохраняется в оригинале!) *</label>
+            <select id="upBookLang" class="form-control">
+              <option value="ru">Русский (RU — останется на русском)</option>
+              <option value="uz">O'zbekcha (UZ — o'zbek tilida qoladi)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="upBookCategory">Kiberxavfsizlik yo'nalishi / Категория *</label>
+            <select id="upBookCategory" class="form-control">
+              <option value="Cybersecurity & Network Defense">Cybersecurity &amp; Network Defense</option>
+              <option value="Anti-Phishing & Social Engineering">Anti-Phishing &amp; Social Engineering</option>
+              <option value="Cryptography & Data Privacy">Cryptography &amp; Data Privacy</option>
+              <option value="Malware Analysis & OSINT">Malware Analysis &amp; OSINT</option>
+              <option value="Media Literacy & Digital Safety">Media Literacy &amp; Digital Safety</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="upBookDesc">Qisqacha tavsif / Описание книги *</label>
+          <input type="text" id="upBookDesc" class="form-control" required>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border-color);margin:1.3rem 0;">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+          <h2 style="font-size:1.12rem;font-weight:800;">📚 Boblar, Audio va Testlar / Главы, Аудио и Вопросы</h2>
+          <button type="button" class="btn btn-secondary" id="addUploadChapterBtn">+ Bob qo'shish / Добавить главу</button>
+        </div>
+
+        <div id="uploadChaptersContainer"></div>
+        <div id="uploadValidationMsg" style="display:none;margin-bottom:1rem;"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
+          <a href="my-books.html" class="btn btn-secondary">← <span data-i18n="navMyBooks">Mening kitoblarim</span></a>
+          <button type="submit" class="btn btn-primary">🚀 Nashr etish / Опубликовать книгу</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <span>CyberBooks Publishing • Original Uploaded Language Preserved</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
